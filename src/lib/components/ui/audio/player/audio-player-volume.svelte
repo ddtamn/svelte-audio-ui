@@ -28,9 +28,7 @@
 
 	const tooltipLabel = $derived(audioStore.isMuted ? "Muted" : `Volume ${volumePercent}%`);
 
-	function handleSliderChange(values: number[]) {
-		const v = values[0];
-		if (v === undefined) return;
+	function handleSliderChange(v: number) {
 		audioStore.setVolume({ volume: v / 100 });
 		if (v === 0 && !audioStore.isMuted) audioStore.toggleMute();
 		if (v > 0 && audioStore.isMuted) audioStore.toggleMute();

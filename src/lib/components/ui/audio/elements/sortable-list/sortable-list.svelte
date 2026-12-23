@@ -17,7 +17,7 @@
 	const flipDurationMs = 150;
 
 	let isDragging = $state(false);
-	let dndItems = $state<Item[]>([...items]);
+	let dndItems = $state<Item[]>([]);
 
 	$effect(() => {
 		if (isDragging) return;

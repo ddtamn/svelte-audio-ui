@@ -109,7 +109,7 @@
 	<div
 		class={cn(
 			"bg-muted pointer-events-none relative z-10 overflow-hidden rounded-full",
-			isVertical ? `h-full ${trackSize[size]}` : `w-full ${trackSize[size]}`
+			isVertical ? `h-full ${trackSize}` : `w-full ${trackSize}`
 		)}
 	>
 		<!-- Fill -->
@@ -127,8 +127,8 @@
 			"transition-[border-color,box-shadow] duration-150 ease-out outline-none",
 			"peer-hover:ring-ring/50 peer-hover:ring-2",
 			"peer-active:border-ring peer-active:ring-ring peer-active:ring-2",
-			thumbW[size],
-			thumbH[size],
+			thumbW,
+			thumbH,
 			isVertical ? "left-1/2 -translate-x-1/2" : "top-1/2 -translate-y-1/2"
 		)}
 		style={thumbStyle}
@@ -143,7 +143,7 @@
 			{#if thumbMarks !== false}
 				{#each { length: thumbMarks } as _, i (i)}
 					<div
-						class={cn("bg-muted-foreground opacity-30", markW[size], markH[size])}
+						class={cn("bg-muted-foreground opacity-30", markW, markH)}
 					></div>
 				{/each}
 			{/if}
