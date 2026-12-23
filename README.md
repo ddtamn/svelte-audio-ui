@@ -23,9 +23,11 @@
 
 ---
 
-## What is this?
+## About the project
 
 **Svelte Audio UI** is a collection of audio-focused UI components that you install via the [shadcn-svelte](https://shadcn-svelte.com) CLI. No npm package — you own the code.
+
+The project provides a starting point for building audio players, playback queues, and interactive audio controls in Svelte 5 applications. Components are distributed as source code through a public registry, so developers can adapt their appearance and behavior to their own applications.
 
 Components include: `AudioPlayer`, `AudioQueue`, `AudioTrack`, `AudioProvider`, `Knob`, `Fader`, `Slider`, `XYPad`, `SortableList`, and more.
 
@@ -71,9 +73,26 @@ Use a component:
 - Tailwind CSS v4
 - bits-ui · shadcn-svelte · svelte-dnd-action
 
-## Contributing
+## Maintainer
 
-See [CONTRIBUTING.md](./CONTRIBUTING.md).
+Svelte Audio UI is maintained by **Didit Amin ([@ddtamn](https://github.com/ddtamn))**, an independent product engineer. Didit maintains the Svelte implementation, component registry, and documentation.
+
+- [Personal website](https://ddtamn.web.id/)
+- [Repository code ownership](./.github/CODEOWNERS)
+- [Commit history](https://github.com/ddtamn/svelte-audio-ui/commits/main/)
+
+## Contributing and maintenance
+
+Contributions are welcome. See [CONTRIBUTING.md](./CONTRIBUTING.md) for setup, coding conventions, and the pull request process.
+
+Areas where contributors can help include:
+
+- Investigating reported interaction bugs, such as [text selection while dragging the Knob in Safari](https://github.com/ddtamn/svelte-audio-ui/issues/81).
+- Improving keyboard, pointer, and touch interactions and accessibility across browsers.
+- Checking component compatibility with Svelte and shadcn-svelte updates.
+- Improving registry installation examples and documentation.
+
+See the [open issues](https://github.com/ddtamn/svelte-audio-ui/issues) for current reports and the [security policy](./SECURITY.md) for responsible vulnerability reporting.
 
 ## Acknowledgements
 
