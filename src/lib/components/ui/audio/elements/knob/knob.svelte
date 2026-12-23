@@ -79,20 +79,26 @@
 	});
 
 	// ── Pointer drag ────────────────────────────────────────────────────────────
-	let dragging = false;
+	let activePointerId: number | null = null;
 	let startY = 0;
 	let startValue = 0;
 
 	function onPointerDown(e: PointerEvent) {
-		if (disabled) return;
-		dragging = true;
+		if (disabled || !e.isPrimary || e.button !== 0 || activePointerId !== null) return;
+
+		// Prevent the native drag-selection gesture and keep the knob keyboard-accessible.
+		e.preventDefault();
+		const target = e.currentTarget as HTMLElement;
+		target.focus({ preventScroll: true });
+		target.setPointerCapture(e.pointerId);
+
+		activePointerId = e.pointerId;
 		startY = e.clientY;
 		startValue = value;
-		(e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
 	}
 
 	function onPointerMove(e: PointerEvent) {
-		if (!dragging) return;
+		if (disabled || activePointerId !== e.pointerId) return;
 		// Drag up = increase, drag down = decrease; 200px = full range
 		const delta = -(e.clientY - startY) / 200;
 		const raw = startValue + delta * (max - min);
@@ -101,9 +107,12 @@
 		onValueChange?.(clamped);
 	}
 
-	function onPointerUp(e: PointerEvent) {
-		dragging = false;
-		(e.currentTarget as HTMLElement).releasePointerCapture(e.pointerId);
+	function onPointerEnd(e: PointerEvent) {
+		if (activePointerId !== e.pointerId) return;
+		activePointerId = null;
+
+		const target = e.currentTarget as HTMLElement;
+		if (target.hasPointerCapture(e.pointerId)) target.releasePointerCapture(e.pointerId);
 	}
 
 	function onKeyDown(e: KeyboardEvent) {
@@ -146,9 +155,12 @@
 		aria-valuenow={value}
 		aria-label={label ?? "Knob"}
 		aria-disabled={disabled}
+		style="-webkit-user-select: none; user-select: none;"
 		onpointerdown={onPointerDown}
 		onpointermove={onPointerMove}
-		onpointerup={onPointerUp}
+		onpointerup={onPointerEnd}
+		onpointercancel={onPointerEnd}
+		onlostpointercapture={onPointerEnd}
 		onkeydown={onKeyDown}
 	>
 		<!-- SVG arc -->
