@@ -96,9 +96,9 @@ See the [open issues](https://github.com/ddtamn/svelte-audio-ui/issues) for curr
 
 ## Acknowledgements
 
-Inspired by [audio-ui](https://audio-ui.xyz), a composable audio UI system for React.
+Inspired by and partially adapted from [audio-ui](https://audio-ui.xyz), a composable audio UI system for React.
 
-This project brings similar ideas into the Svelte ecosystem, adapting the original headless and provider-based architecture for Svelte.
+This project adapts the original headless and provider-based architecture for Svelte. The XY pad includes small utility logic adapted from `@audio-ui/utils`; attribution and the upstream MIT notice are in [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md).
 
 If you're working with React, check out the original project:
 [audio-ui](https://audio-ui.xyz)

@@ -55,7 +55,13 @@ Everything is copied into your project—nothing is installed as a runtime depen
 
 {#snippet manual()}
 
-> On Progress
+1. Open the component's registry JSON, for example [`player.json`](https://svelte-audio-ui.vercel.app/r/player.json).
+2. Copy each entry in `files` to its `target` path in your project. Keep the file contents and relative paths intact so `$lib` imports continue to resolve.
+3. Install the packages listed in `dependencies` with your package manager.
+4. Add each entry in `registryDependencies` first, using its URL for svelte-audio-ui items and the registry's component name for shadcn-svelte items. Repeat the copy and dependency steps for those items.
+5. Review the copied source and add the `AudioProvider` to your root layout as shown below.
+
+The registry JSON contains the complete source for each item and its required dependencies. The CLI tab automates these same steps.
 
 {/snippet}
 
