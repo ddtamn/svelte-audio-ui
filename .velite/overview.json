@@ -1,5 +1,31 @@
 [
   {
+    "title": "Changelog",
+    "description": "Release history and version changes for svelte-audio-ui.",
+    "path": "changelog",
+    "component": false,
+    "toc": [
+      {
+        "title": "0.0.1 — Initial Release",
+        "url": "#001--initial-release",
+        "items": [
+          {
+            "title": "Features",
+            "url": "#features",
+            "items": []
+          },
+          {
+            "title": "What's Next",
+            "url": "#whats-next",
+            "items": []
+          }
+        ]
+      }
+    ],
+    "slug": "",
+    "slugFull": "/changelog"
+  },
+  {
     "title": "Get Started",
     "description": "Add your first audio component using the registry.",
     "path": "get-started",

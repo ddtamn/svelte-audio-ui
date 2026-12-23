@@ -1,7 +1,7 @@
 [
   {
     "title": "Audio Store",
-    "description": "A global, reactive Svelte 5 store for managing audio playback state and queue.",
+    "description": "A context-backed, reactive Svelte 5 store for managing audio playback state and queue.",
     "path": "libs/audio-store",
     "component": false,
     "toc": [
@@ -21,8 +21,8 @@
         "url": "#core-concepts",
         "items": [
           {
-            "title": "The audioStore Singleton",
-            "url": "#the-audiostore-singleton",
+            "title": "The AudioStore Instance",
+            "url": "#the-audiostore-instance",
             "items": []
           },
           {
@@ -83,8 +83,8 @@
             "items": []
           },
           {
-            "title": "Outside of Components",
-            "url": "#outside-of-components",
+            "title": "Advanced: Creating a Store Manually",
+            "url": "#advanced-creating-a-store-manually",
             "items": []
           }
         ]
@@ -110,7 +110,7 @@
   },
   {
     "title": "HTML Audio",
-    "description": "The core HTMLAudio singleton for robust audio playback.",
+    "description": "The core HtmlAudio class for robust audio playback.",
     "path": "libs/html-audio",
     "component": false,
     "toc": [
@@ -130,8 +130,8 @@
         "url": "#core-api",
         "items": [
           {
-            "title": "The htmlAudio Singleton",
-            "url": "#the-htmlaudio-singleton",
+            "title": "The HtmlAudio Class",
+            "url": "#the-htmlaudio-class",
             "items": [
               {
                 "title": "Lifecycle",
