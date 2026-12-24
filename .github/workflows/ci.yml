@@ -1,0 +1,59 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Install, type-check, and build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build
+
+  lint-baseline:
+    name: Lint baseline (informational)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Check formatting
+        id: format
+        continue-on-error: true
+        run: npx prettier --check .
+      - name: Run ESLint
+        if: ${{ always() }}
+        id: eslint
+        continue-on-error: true
+        run: npx eslint .
+      - name: Summarize existing lint baseline
+        if: ${{ always() }}
+        env:
+          FORMAT_OUTCOME: ${{ steps.format.outcome }}
+          ESLINT_OUTCOME: ${{ steps.eslint.outcome }}
+        run: |
+          {
+            echo '### Lint baseline (informational)'
+            echo "- Prettier check: ${FORMAT_OUTCOME}"
+            echo "- ESLint: ${ESLINT_OUTCOME}"
+            echo 'These checks are informational until the repository baseline is resolved in focused changes.'
+          } >> "$GITHUB_STEP_SUMMARY"
