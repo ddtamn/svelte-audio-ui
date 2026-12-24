@@ -15,7 +15,7 @@
 
 	// ─── Create instances & set context ───────────────────────────────────────
 	const htmlAudio = new HtmlAudio();
-	const audioStore = new AudioStore(htmlAudio, storageKey);
+	const audioStore = new AudioStore(htmlAudio, untrack(() => storageKey));
 	setAudioContext(audioStore);
 
 	// ─── Constants ─────────────────────────────────────────────────────────────

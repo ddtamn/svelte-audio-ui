@@ -35,6 +35,7 @@
 		"@sveltejs/kit": "^2.50.2",
 		"@tailwindcss/vite": "^4.1.18",
 		"@types/node": "^24",
+		"@types/three": "^0.183.1",
 		"bits-ui": "^2.16.3",
 		"clsx": "^2.1.1",
 		"eslint": "^9.39.2",

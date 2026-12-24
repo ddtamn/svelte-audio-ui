@@ -1,4 +1,5 @@
 import { text } from "@sveltejs/kit";
+import { siteConfig } from "$lib/config.js";
 
 export async function GET() {
 	let content = `# Docs\n\n`;
@@ -11,7 +12,7 @@ export async function GET() {
 		if (docs && docs.length > 0) {
 			content += `## ${category}\n\n`;
 			for (const doc of docs) {
-				content += `- [${doc.title}](${doc.slugFull}): ${doc.description}\n`;
+				content += `- [${doc.title}](${siteConfig.url}/docs${doc.slugFull}): ${doc.description}\n`;
 			}
 			content += `\n`;
 		}

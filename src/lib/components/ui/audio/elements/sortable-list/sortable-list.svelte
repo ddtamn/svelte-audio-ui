@@ -1,5 +1,5 @@
 <script lang="ts" generics="Item extends { id: string | number }">
-	import { tick } from "svelte";
+	import { tick, untrack } from "svelte";
 	import { flip } from "svelte/animate";
 	import { cn } from "$lib/utils.js";
 	import type { Snippet } from "svelte";
@@ -17,7 +17,7 @@
 	const flipDurationMs = 150;
 
 	let isDragging = $state(false);
-	let dndItems = $state<Item[]>([...items]);
+	let dndItems = $state<Item[]>(untrack(() => [...items]));
 
 	$effect(() => {
 		if (isDragging) return;
